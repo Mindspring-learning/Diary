@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2ecff">
+<title>Dear Universe ✧</title>
+<style>
+:root{--ink:#34284b;--muted:#817493;--purple:#8060b5;--lav:#eee6ff;--line:#e8def6;--paper:#fffaff;--bg:#f8f4ff;--pink:#f8eafa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#f0e7ff 0,transparent 34%),radial-gradient(circle at 100% 25%,#fcecff 0,transparent 30%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:11px 16px;background:var(--purple);color:white;font-weight:650}button.secondary{background:#f0eafa;color:#5f4b7e;border:1px solid var(--line)}button.danger{background:#fff0f2;color:#a34861;border:1px solid #f3d6df}button:disabled{opacity:.55;cursor:not-allowed}
+.wrap{max-width:1000px;margin:auto;padding:24px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-family:Georgia,serif;font-size:clamp(27px,5vw,42px);color:#7655a8;letter-spacing:.3px}.tag{color:var(--muted);font-size:13px}.card{background:#ffffffd9;border:1px solid var(--line);border-radius:23px;padding:22px;box-shadow:0 12px 35px #62468b0d;backdrop-filter:blur(8px)}.center{max-width:470px;margin:8vh auto}.center h1{font:34px Georgia,serif;color:#7655a8;margin:4px 0}.sub{color:var(--muted)}label{display:block;font-size:13px;font-weight:700;color:#68577e;margin:13px 0 6px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:13px;background:#fff;padding:12px;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:#a58acb;box-shadow:0 0 0 3px #eee6ff}textarea{min-height:105px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);margin-top:12px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{background:#f0eafa;color:#675481}.tab.active{background:#8060b5;color:white}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.entrylist{display:grid;gap:9px;margin-top:12px}.entry{border:1px solid var(--line);border-radius:15px;padding:13px;background:#fff;cursor:pointer}.entry:hover{border-color:#bca7dc}.entry small{color:var(--muted)}.entry strong{display:block}.pill{display:inline-block;border-radius:20px;background:#f2ebff;color:#72559d;padding:4px 9px;font-size:12px}.section-title{font:24px Georgia,serif;color:#7655a8;margin:0 0 4px}.muted{color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:0 0 auto}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #d9cbe9;border-radius:15px}.footer{text-align:center;color:#9a8eaa;font-size:12px;margin:26px 0}.star{color:#a68acb}.small{font-size:12px}.status{min-height:20px;color:#6e5790;font-size:13px;margin-top:8px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.card{padding:17px}.wrap{padding:17px 13px 40px}.top .tag{max-width:130px;text-align:right}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div><div class="brand">Dear Universe <span class="star">✧</span></div><div class="tag">A little space for my biggest dreams.</div></div><div class="pill">private journal</div></header>
+
+<section id="lock" class="card center">
+  <div class="small pill">✦ YOUR PRIVATE SPACE ✦</div>
+  <h1 id="lockTitle">Welcome home.</h1>
+  <p class="sub" id="lockText">Create a strong passphrase to protect your journal. You will need it whenever you open this diary.</p>
+  <label for="password">Passphrase</label><input id="password" type="password" autocomplete="current-password" placeholder="Use a long, unique passphrase">
+  <div id="confirmWrap" class="hidden"><label for="confirm">Confirm passphrase</label><input id="confirm" type="password" autocomplete="new-password" placeholder="Enter it again"></div>
+  <div class="actions"><button id="unlockBtn">Unlock my diary</button></div>
+  <div id="lockStatus" class="status" role="status"></div>
+  <p class="notice">Your passphrase is not recoverable. If you forget it, your encrypted journal cannot be opened. Keep a secure copy somewhere separate.</p>
+</section>
+
+<main id="app" class="hidden">
+  <div class="row" style="justify-content:space-between">
+    <div><div class="section-title">Your little universe <span class="star">✧</span></div><div class="muted" id="todayLine"></div></div>
+    <button class="secondary" id="lockBtn">Lock diary</button>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="write">Today's page</button>
+    <button class="tab" data-tab="past">Past entries</button>
+    <button class="tab" data-tab="dreams">Dream board</button>
+    <button class="tab" data-tab="backup">Backups & privacy</button>
+  </nav>
+
+  <section id="write" class="tabpane">
+    <div class="grid">
+      <div class="card">
+        <div class="row"><div><div class="section-title">Dear Universe,</div><div class="muted small">A page for whatever is on your mind.</div></div><span class="pill" id="datePill"></span></div>
+        <label for="entryDate">Entry date</label><input id="entryDate" type="date">
+        <label for="mood">How am I feeling today?</label><select id="mood"><option value="">Choose a mood</option><option>Peaceful 🌷</option><option>Hopeful ✨</option><option>Happy ☀️</option><option>Motivated 🌱</option><option>Unsure ☁️</option><option>Tired 🌙</option><option>Overwhelmed 🫧</option><option>Other</option></select>
+        <label for="journal">My thoughts today</label><textarea id="journal" placeholder="Write freely. This page is yours..."></textarea>
+        <label for="intention">Today's intention</label><textarea id="intention" placeholder="What would I like to focus on?"></textarea>
+        <label for="affirmation">An affirmation I want to remember</label><textarea id="affirmation" placeholder="I am learning, growing and showing up for myself."></textarea>
+        <label for="gratitude">Three things I'm grateful for</label><textarea id="gratitude" placeholder="1.&#10;2.&#10;3."></textarea>
+        <label for="future">A note to my future self</label><textarea id="future" placeholder="Dear future me..."></textarea>
+        <div class="actions"><button id="saveBtn">Save this page ✧</button><button class="secondary" id="clearBtn">Clear editor</button></div><div class="status" id="saveStatus" role="status"></div>
+      </div>
+      <aside class="card">
+        <div class="section-title">A gentle reminder</div>
+        <p>Dream boldly, but remember: your intentions are a compass, not a guarantee. Small actions, patience and kindness to yourself matter too.</p>
+        <div class="empty">“I can take one small step toward the life I want.”</div>
+        <p class="muted small">Your entries are encrypted before they are stored in this browser.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="past" class="tabpane hidden">
+    <div class="card"><div class="section-title">Little moments, kept safe</div><p class="muted small">Choose an entry to open it in Today's page. Entries are listed by date.</p><div id="entries" class="entrylist"></div></div>
+  </section>
+
+  <section id="dreams" class="tabpane hidden">
+    <div class="card">
+      <div class="section-title">My dream board ✧</div><p class="muted small">Write down dreams and the small next steps that can bring them closer.</p>
+      <label for="dreamTitle">A dream or goal</label><input id="dreamTitle" placeholder="Something I hope to work towards">
+      <label for="dreamWhy">Why it matters to me</label><textarea id="dreamWhy" placeholder="Because..."></textarea>
+      <label for="dreamStep">One small next step</label><input id="dreamStep" placeholder="A realistic action I can take">
+      <div class="actions"><button id="addDream">Add to my board</button></div>
+      <div id="dreamList" class="entrylist"></div>
+    </div>
+  </section>
+
+  <section id="backup" class="tabpane hidden">
+    <div class="card">
+      <div class="section-title">Your privacy matters 🔐</div>
+      <p>Journal data is encrypted in this browser using AES-256-GCM. A key is derived from your passphrase with PBKDF2-SHA-256. Your passphrase and encryption key are not saved.</p>
+      <div class="actions"><button id="exportBtn">Export encrypted backup</button><button class="secondary" id="importBtn">Import encrypted backup</button><input id="backupFile" type="file" accept=".json,application/json" class="hidden"></div>
+      <p class="notice">To use the same journal on another device: export a backup here, move that file privately, open this page on the other device, then import it using the same passphrase. Export again after making changes on either device. Import replaces the current local journal with the backup.</p>
+      <div class="empty" style="margin-top:14px;text-align:left"><strong>Important security notes</strong><br>• This page stores encrypted data in this browser's local storage.<br>• Clearing browser data can erase the local copy; keep encrypted backups.<br>• Anyone who knows your passphrase and has the backup can decrypt it.<br>• Device compromise, malicious browser extensions, or someone accessing your unlocked device can expose entries.<br>• This is not automatic cloud sync, and the HTML file itself is not a hosted account service.</div>
+      <div class="actions"><button class="danger" id="deleteBtn">Delete this device's journal</button></div>
+      <div id="privacyStatus" class="status" role="status"></div>
+    </div>
+  </section>
+</main>
+<div class="footer">Made for your thoughts, hopes and next chapters. <span class="star">✧</span></div>
+</div>
+<script>
+(() => {
+'use strict';
+const STORE='dear-universe-v1';
+const $=id=>document.getElementById(id);
+let key=null, data={entries:{},dreams:[]}, salt=null;
+const enc=new TextEncoder(), dec=new TextDecoder();
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const today=()=>new Date().toLocaleDateString('en-CA');
+const status=(id,msg)=>$(id).textContent=msg;
+async function derive(pass,s){
+ const material=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function encrypt(obj,k,s){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(obj)));
+ return {version:1,kdf:'PBKDF2-SHA-256',iterations:310000,cipher:'AES-256-GCM',salt:b64(s),iv:b64(iv),ciphertext:b64(ct)};
+}
+async function decrypt(blob,k){
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(blob.iv)},k,un64(blob.ciphertext));
+ const parsed=JSON.parse(dec.decode(plain));
+ if(!parsed||typeof parsed!=='object'||!parsed.entries||!Array.isArray(parsed.dreams)) throw new Error('Invalid journal data');
+ return parsed;
+}
+function readBlob(){const raw=localStorage.getItem(STORE);return raw?JSON.parse(raw):null}
+async function persist(){const blob=await encrypt(data,key,salt);localStorage.setItem(STORE,JSON.stringify(blob))}
+function showApp(){
+ $('lock').classList.add('hidden');$('app').classList.remove('hidden');
+ $('todayLine').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ renderEntries();renderDreams();loadDate(today());
+}
+function setupLock(){
+ const exists=!!readBlob();
+ $('lockTitle').textContent=exists?'Welcome back.':'Create your private space.';
+ $('lockText').textContent=exists?'Enter your passphrase to unlock your encrypted journal.':'Create a strong passphrase to protect your journal. You will need it whenever you open this diary.';
+ $('confirmWrap').classList.toggle('hidden',exists);
+ $('unlockBtn').textContent=exists?'Unlock my diary':'Create my diary';
+}
+$('unlockBtn').addEventListener('click',async()=>{
+ const pass=$('password').value;
+ if(!pass){status('lockStatus','Please enter a passphrase.');return}
+ if(!readBlob() && pass.length<12){status('lockStatus','Use at least 12 characters for a stronger passphrase.');return}
+ $('unlockBtn').disabled=true;status('lockStatus','Securing your journal…');
+ try{
+  const blob=readBlob();
+  if(blob){
+   if(blob.version!==1||blob.cipher!=='AES-256-GCM')throw new Error('Unsupported backup format.');
+   salt=un64(blob.salt);key=await derive(pass,salt);data=await decrypt(blob,key);
+  }else{
+   if(pass!==$('confirm').value)throw new Error('The passphrases do not match.');
+   salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(pass,salt);data={entries:{},dreams:[]};await persist();
+  }
+  $('password').value='';$('confirm').value='';showApp();
+ }catch(e){key=null;status('lockStatus','Could not unlock: passphrase may be incorrect, or the saved data is damaged.');}
+ finally{$('unlockBtn').disabled=false}
+});
+$('lockBtn').addEventListener('click',()=>{key=null;data={entries:{},dreams:[]};$('app').classList.add('hidden');$('lock').classList.remove('hidden');$('password').value='';setupLock();});
+function loadDate(date){
+ $('entryDate').value=date;$('datePill').textContent=date;
+ const e=data.entries[date]||{};
+ ['mood','journal','intention','affirmation','gratitude','future'].forEach(k=>$(k).value=e[k]||'');
+ status('saveStatus',data.entries[date]?'Saved entry loaded.':'A fresh page for this date.');
+}
+$('entryDate').addEventListener('change',()=>loadDate($('entryDate').value||today()));
+$('saveBtn').addEventListener('click',async()=>{
+ const date=$('entryDate').value||today();
+ const e={};['mood','journal','intention','affirmation','gratitude','future'].forEach(k=>e[k]=$(k).value);
+ if(!Object.values(e).some(v=>String(v).trim())){status('saveStatus','Write something before saving.');return}
+ data.entries[date]=e;
+ try{await persist();status('saveStatus','Your page is encrypted and saved on this device. ✧');renderEntries()}
+ catch(err){status('saveStatus','Could not save. Check browser storage settings.')}
+});
+$('clearBtn').addEventListener('click',()=>{['mood','journal','intention','affirmation','gratitude','future'].forEach(k=>$(k).value='');status('saveStatus','Editor cleared. Your previously saved entry is unchanged until you save.');});
+function renderEntries(){
+ const host=$('entries'), dates=Object.keys(data.entries).sort().reverse();host.innerHTML='';
+ if(!dates.length){host.innerHTML='<div class="empty">Your first page is waiting here. 🌙</div>';return}
+ dates.forEach(d=>{const e=data.entries[d],el=document.createElement('div');el.className='entry';const title=(e.journal||e.intention||e.affirmation||'A quiet page').replace(/\s+/g,' ').slice(0,85);el.innerHTML='<strong></strong><small></small>';el.querySelector('strong').textContent=title;el.querySelector('small').textContent=d+' · '+(e.mood||'No mood selected');el.addEventListener('click',()=>{document.querySelector('[data-tab="write"]').click();loadDate(d);});host.appendChild(el)});
+}
+$('addDream').addEventListener('click',async()=>{
+ const title=$('dreamTitle').value.trim();if(!title){status('privacyStatus','');return}
+ data.dreams.push({title,why:$('dreamWhy').value.trim(),step:$('dreamStep').value.trim(),created:new Date().toISOString()});
+ await persist();$('dreamTitle').value='';$('dreamWhy').value='';$('dreamStep').value='';renderDreams();
+});
+function renderDreams(){
+ const host=$('dreamList');host.innerHTML='';
+ if(!data.dreams.length){host.innerHTML='<div class="empty">Your dreams will find a home here. ✨</div>';return}
+ data.dreams.forEach((d,i)=>{const el=document.createElement('div');el.className='entry';const h=document.createElement('strong');h.textContent=d.title;const p=document.createElement('p');p.textContent=d.why||'';const s=document.createElement('small');s.textContent=d.step?'Next small step: '+d.step:'';const del=document.createElement('button');del.className='danger small';del.textContent='Remove';del.addEventListener('click',async()=>{data.dreams.splice(i,1);await persist();renderDreams()});el.append(h,p,s,del);host.appendChild(el)});
+}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('hidden',p.id!==btn.dataset.tab));}));
+$('exportBtn').addEventListener('click',()=>{
+ const blob=readBlob();if(!blob)return;
+ const file=new Blob([JSON.stringify(blob,null,2)],{type:'application/json'}),url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download='dear-universe-encrypted-backup.json';a.click();URL.revokeObjectURL(url);status('privacyStatus','Encrypted backup exported. Keep it somewhere private.');
+});
+$('importBtn').addEventListener('click',()=>$('backupFile').click());
+$('backupFile').addEventListener('change',async ev=>{
+ const f=ev.target.files[0];if(!f)return;
+ try{
+  const blob=JSON.parse(await f.text());
+  if(blob.version!==1||blob.cipher!=='AES-256-GCM'||!blob.salt||!blob.iv||!blob.ciphertext)throw new Error();
+  const pass=prompt('Enter the passphrase used for this encrypted backup:');if(pass===null)return;
+  const newSalt=un64(blob.salt),newKey=await derive(pass,newSalt),newData=await decrypt(blob,newKey);
+  if(!confirm('Import this backup and replace the journal currently saved in this browser?'))return;
+  key=newKey;salt=newSalt;data=newData;await persist();renderEntries();renderDreams();status('privacyStatus','Backup imported and unlocked on this device.');
+ }catch(e){status('privacyStatus','Import failed. The file may be invalid or the passphrase may be incorrect.');}
+ finally{ev.target.value=''}
+});
+$('deleteBtn').addEventListener('click',()=>{
+ if(!confirm('Permanently delete the encrypted journal saved in this browser? Make sure you have a backup if you want to keep it.'))return;
+ localStorage.removeItem(STORE);key=null;data={entries:{},dreams:[]};$('app').classList.add('hidden');$('lock').classList.remove('hidden');setupLock();status('lockStatus','This device’s saved journal has been deleted.');
+});
+if(!window.crypto||!crypto.subtle){$('unlockBtn').disabled=true;status('lockStatus','This browser does not support secure encryption. Please use an up-to-date browser over a secure context (HTTPS or localhost).');}
+setupLock();
+})();
+</script>
+</body>
+</html>
